@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:__W__px; height:__H__px; overflow:hidden; background:#000; }
+  body {
+    font-family:"Hiragino Sans GB","Heiti SC","PingFang SC",sans-serif;
+    position:relative;
+  }
+  .bg { position:absolute; inset:0; background:url("__BG__") center/cover no-repeat; }
+  .glow { position:absolute; inset:0; pointer-events:none;
+          background:
+            radial-gradient(58% 82% at 72% 42%, rgba(255,186,66,.20), transparent 70%),
+            radial-gradient(40% 60% at 20% 30%, rgba(255,160,40,.10), transparent 72%),
+            radial-gradient(46% 46% at 47% 72%, rgba(255,170,45,.14), transparent 70%); }
+  .scrim { position:absolute; left:0; top:0; width:56%; height:100%; pointer-events:none;
+           background:linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.34) 55%, transparent 100%); }
+  .vig { position:absolute; inset:0; pointer-events:none;
+         background:radial-gradient(140% 120% at 46% 48%, transparent 58%, rgba(0,0,0,.34) 100%); }
+
+  /* ---------- 标题区 ---------- */
+  .tl { position:absolute; left:52px; top:112px; }
+  .l1 { font-size:104px; line-height:1.02; font-weight:700; letter-spacing:2px; color:#fff;
+        text-shadow:0 4px 26px rgba(0,0,0,.85); white-space:nowrap; }
+  .g { background:linear-gradient(168deg,#FFFFFF 0%, #FFF6D8 16%, #FFE294 40%, #FFD25C 68%, #EDAE2E 100%);
+       -webkit-background-clip:text; background-clip:text; color:transparent;
+       -webkit-text-fill-color:transparent; text-shadow:none !important; }
+  .l1 .g { font-size:122px; letter-spacing:0; position:relative;
+           -webkit-text-stroke:1.6px rgba(120,72,8,.55); }
+  .l1 .g::after { content:attr(data-t); position:absolute; inset:0;
+           color:#FFD97A; -webkit-text-fill-color:#FFD97A;
+           opacity:0; }
+
+  .brush { position:absolute; left:56px; top:252px; width:436px; height:112px; }
+  .brush svg { filter:url(#rough); }
+  .brush span { position:absolute; inset:0; display:flex; align-items:center;
+                justify-content:center; white-space:nowrap; font-size:84px; font-weight:700; color:#12100A;
+                letter-spacing:6px; transform:rotate(-1.2deg); }
+
+  .l3 { position:absolute; left:52px; top:392px; font-weight:700; letter-spacing:2px;
+        white-space:nowrap; text-shadow:0 4px 26px rgba(0,0,0,.85); line-height:1.05; }
+  .l3 .w { font-size:96px; color:#fff; }
+  .l3 .g { font-size:116px; position:relative;
+           -webkit-text-stroke:1.6px rgba(120,72,8,.55); }
+  .l3 .g::after { content:attr(data-t); position:absolute; inset:0;
+           color:#FFD97A; -webkit-text-fill-color:#FFD97A;
+           opacity:0; }
+
+  /* ---------- 左下流程条 ---------- */
+  .flow { position:absolute; left:56px; top:556px; display:flex; align-items:flex-start; gap:14px; }
+  .step { width:186px; text-align:center; }
+  .ico { width:58px; height:58px; margin:0 auto 10px; border-radius:50%;
+         border:2px solid rgba(232,184,75,.75);
+         background:radial-gradient(circle at 50% 35%, rgba(232,184,75,.22), rgba(0,0,0,.55));
+         display:flex; align-items:center; justify-content:center;
+         box-shadow:0 0 18px rgba(232,184,75,.28), inset 0 0 12px rgba(232,184,75,.18); }
+  .ico svg { width:34px; height:34px; }
+  .st { font-size:30px; font-weight:700; color:#fff; letter-spacing:1px;
+        text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  .ss { font-size:19px; color:#C9BFA8; margin-top:5px; letter-spacing:.5px;
+        text-shadow:0 2px 8px rgba(0,0,0,.9); }
+  .chev { font-size:34px; color:__GOLD__; align-self:center; margin-top:-14px;
+          opacity:.85; text-shadow:0 0 14px rgba(232,184,75,.6); }
+
+  /* ---------- 右上数据面板 ---------- */
+  .panel { position:absolute; right:16px; top:20px; width:376px; padding:16px 20px 15px;
+           border:1px solid rgba(232,184,75,.55); border-radius:16px;
+           background:linear-gradient(160deg, rgba(8,8,8,.88), rgba(18,14,6,.78));
+           backdrop-filter:blur(6px);
+           box-shadow:0 14px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,225,150,.16); }
+  .p-top { display:flex; justify-content:space-between; align-items:baseline; }
+  .p-lab { font-size:21px; color:#E4D9C2; letter-spacing:1px; }
+  .p-sub { font-size:17px; color:#8E8776; }
+  .p-num { font-size:56px; font-weight:700; letter-spacing:1px; margin-top:2px;
+           background:linear-gradient(170deg,#FFFDF4 0%, #FFEBA6 22%, __GOLD__ 58%, #B97611 100%);
+           -webkit-background-clip:text; background-clip:text; color:transparent;
+           -webkit-text-fill-color:transparent; }
+  .p-num { position:relative; }
+  .p-num small { font-size:26px; -webkit-text-fill-color:#E4D9C2; margin-left:6px;
+                 font-weight:600; letter-spacing:0; }
+  .p-up { color:#7BD389; font-size:19px; margin-top:2px; }
+  .spark { margin-top:10px; }
+  .rule { height:1px; background:linear-gradient(90deg, rgba(232,184,75,.5), rgba(232,184,75,.04));
+          margin:14px 0 12px; }
+  .p-row { display:block; }
+  .p-l2 { font-size:20px; color:#E4D9C2; }
+  .p-v2 { font-size:36px; font-weight:700; color:#fff; margin-top:2px; line-height:1.1; }
+  .p-v2 em { font-style:normal; font-size:20px; color:#C9BFA8; margin-left:8px; }
+  .thumbs { display:flex; gap:9px; margin-top:12px; }
+  .th { flex:1; height:46px; border-radius:7px; border:1px solid rgba(232,184,75,.4);
+        background:linear-gradient(150deg, rgba(232,184,75,.20), rgba(0,0,0,.6));
+        display:flex; align-items:center; justify-content:center; }
+  .th svg { width:24px; height:24px; stroke:__GOLD__; }
+  .th-l { font-size:16px; color:#A89C86; margin-top:8px; letter-spacing:2px; text-align:center; }
+
+  /* ---------- 右下金环徽章 ---------- */
+  .badge { position:absolute; right:496px; top:492px; width:226px; height:226px;
+           border-radius:50%; border:3px solid rgba(232,184,75,.85);
+           background:radial-gradient(circle at 50% 42%, rgba(232,184,75,.16), rgba(0,0,0,.72));
+           display:flex; flex-direction:column; align-items:center; justify-content:center;
+           box-shadow:0 0 46px rgba(232,184,75,.30), inset 0 0 30px rgba(232,184,75,.14); }
+  .b1 { font-size:27px; font-weight:700; color:__GOLD_HI__; letter-spacing:3px; }
+  .b2 { font-size:47px; font-weight:700; letter-spacing:1px; line-height:1.05;
+        background:linear-gradient(168deg,#FFFFFF 0%, #FFF6D8 18%, #FFE294 46%, #FFD25C 100%);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+        -webkit-text-fill-color:transparent; text-shadow:none !important; }
+  .b3 { font-size:22px; font-weight:700; color:#fff; letter-spacing:2px; margin-top:4px; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-12%" y="-30%" width="124%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.021 0.055" numOctaves="4" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="bg"></div>
+<div class="scrim"></div>
+<div class="vig"></div>
+<div class="glow"></div>
+
+<div class="tl">
+  <div class="l1">__L1W__<span class="g" data-t="__L1G__">__L1G__</span></div>
+</div>
+
+<div class="brush">
+  <svg width="436" height="112" viewBox="0 0 436 112" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0.35">
+        <stop offset="0" stop-color="#F7D978"/><stop offset=".55" stop-color="#E8B84B"/>
+        <stop offset="1" stop-color="#D29A22"/>
+      </linearGradient>
+    </defs>
+    <path d="M14 22 C 90 8, 210 12, 300 9 C 350 7, 400 12, 424 18
+             C 432 40, 428 72, 420 96 C 340 106, 200 104, 110 99
+             C 60 96, 26 90, 12 82 C 4 60, 4 40, 14 22 Z" fill="url(#bg1)"/>
+  </svg>
+  <span>__BRUSH__</span>
+</div>
+
+<div class="l3"><span class="w">__L3W__</span><span class="g" data-t="__L3G__">__L3G__</span></div>
+
+<div class="flow">__FLOW__</div>
+
+<div class="panel">
+  <div class="p-top">
+    <div class="p-lab">__P_LAB__</div>
+    <div class="p-sub">__P_SUB__</div>
+  </div>
+  <div class="p-num">__P_NUM__<small>__P_NUM_SUF__</small></div>
+  <div class="p-up">__P_UP__</div>
+  <div class="spark" style="display:__SPARK__">
+    <svg width="336" height="62" viewBox="0 0 404 66" fill="none">
+      <defs>
+        <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E8B84B" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#E8B84B" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M2 58 L52 50 L104 52 L156 40 L208 43 L260 28 L312 30 L364 12 L402 8 L402 64 L2 64 Z" fill="url(#sg)"/>
+      <path d="M2 58 L52 50 L104 52 L156 40 L208 43 L260 28 L312 30 L364 12 L402 8"
+            stroke="#F0C25A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="402" cy="8" r="4.6" fill="#FFF6DC"/>
+      <path d="M2 24 H402" stroke="#8E8776" stroke-width="1" stroke-dasharray="4 5" opacity=".5"/>
+      <text x="8" y="15" fill="#9C9484" font-size="12" font-family="Helvetica Neue,Arial">__SPARK_LABEL__</text>
+    </svg>
+  </div>
+  <div class="rule"></div>
+  <div class="p-row">
+    <div class="p-l2">__P_L2__</div>
+    <div class="p-v2">__P_V2__<em>__P_V2EM__</em></div>
+  </div>
+  <div class="thumbs">__THUMBS__</div>
+  <div class="th-l">__P_TH__</div>
+</div>
+
+<div class="badge">
+  <div class="b1">__B1__</div>
+  <div class="b2">__B2__</div>
+  <div class="b3">__B3__</div>
+</div>
+
+</body></html>

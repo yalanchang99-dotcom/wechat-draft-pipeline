@@ -1,0 +1,32 @@
+{
+  "out_base": "cover",
+  "out_dir": "images/cover",
+  "bg": "images/cover/bg_clean.jpg",
+  "title":  { "white": "孩子成绩", "gold": "上不去" },
+  "brush":  "不是懒，",
+  "line3":  { "white": "是方法", "gold": "用错了" },
+  "steps": [
+    { "title": "合上书提取", "sub": "换掉「再读三遍」", "icon": "book" },
+    { "title": "间隔复习",   "sub": "换掉「抄 20 遍」", "icon": "clock" },
+    { "title": "穿插练习",   "sub": "换掉「整页刷题」", "icon": "shuffle" },
+    { "title": "错题重做",   "sub": "换掉「手抄错题本」", "icon": "pen" }
+  ],
+  "panel": {
+    "label": "难度定在",
+    "sub": "正确率学习区",
+    "num": "85",
+    "num_suffix": "%",
+    "up": "↑ 高于盲目刷题组",
+    "label2": "四个方法 4 个",
+    "value2": "10 分钟",
+    "value2_note": "当天可用",
+    "thumb_label": "错题重做 · 间隔复习 · 合上书提取 · 穿插练习",
+    "spark": true,
+    "spark_label": "正确率上限参考"
+  },
+  "badge": {
+    "l1": "不用多学",
+    "l2": "当天见效",
+    "l3": "换掉 4 个动作"
+  }
+}
